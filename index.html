@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경희대학교 평화의전당 | New Identity</title>
+<style>
+    /* 기본 설정 */
+    body { margin: 0; font-family: 'Pretendard', sans-serif; background-color: #050505; color: #fff; overflow-x: hidden; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    a { text-decoration: none; color: inherit; }
+
+    /* 헤더 네비게이션 (기존 메뉴 이관) */
+    header { position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
+    .logo { font-size: 20px; font-weight: bold; color: #d4af37; letter-spacing: 1px; }
+    .gnb { display: flex; gap: 40px; }
+    .gnb > li { font-size: 16px; font-weight: 500; position: relative; cursor: pointer; padding: 10px 0; }
+    .gnb > li:hover { color: #d4af37; }
+    
+    /* 서브메뉴 (대관신청 하위항목 등) */
+    .submenu { display: none; position: absolute; top: 45px; left: -20px; background: #111; width: 160px; padding: 10px 0; border: 1px solid #333; }
+    .gnb > li:hover .submenu { display: block; }
+    .submenu li { padding: 10px 20px; font-size: 14px; color: #ccc; }
+    .submenu li:hover { background: #222; color: #fff; }
+
+    /* 메인 비주얼 (사용자 제공 이미지 적용) */
+    .hero-section { height: 90vh; background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://api.clova.ai/v1/generated-image/image_32ac47.png') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .hero-text h1 { font-size: 4rem; margin: 0; letter-spacing: -1px; text-shadow: 0 0 20px rgba(0,0,0,0.5); }
+    .hero-text p { font-size: 1.2rem; color: #d4af37; margin-top: 10px; font-weight: 300; }
+
+    /* 공통 섹션 스타일 */
+    .section { padding: 100px 60px; max-width: 1400px; margin: 0 auto; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; }
+    .section-head h2 { font-size: 32px; border-left: 4px solid #d4af37; padding-left: 15px; margin: 0; }
+
+    /* 공연 정보 (티켓링크 연동 영역) */
+    .poster-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+    .poster-item { background: #111; border: 1px solid #222; transition: 0.4s; position: relative; }
+    .poster-item:hover { transform: translateY(-10px); border-color: #d4af37; }
+    .poster-img { width: 100%; aspect-ratio: 1 / 1.4; background: #222; display: flex; align-items: center; justify-content: center; color: #444; }
+    .poster-info { padding: 20px; }
+    .poster-info .d-day { color: #d4af37; font-size: 12px; font-weight: bold; margin-bottom: 5px; display: block; }
+    .poster-info h3 { margin: 5px 0; font-size: 18px; }
+
+    /* 대관신청 (기존 홈페이지 정보 재구성) */
+    .rental-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .rental-card { padding: 40px; background: #111; border: 1px solid #222; text-align: center; cursor: pointer; transition: 0.3s; }
+    .rental-card:hover { background: #d4af37; color: #000; }
+    .rental-card h4 { font-size: 22px; margin-bottom: 15px; }
+    .rental-card p { font-size: 14px; opacity: 0.8; }
+
+    /* 달력 섹션 */
+    .calendar-wrap { background: #111; padding: 30px; border-radius: 5px; }
+    .cal-table { width: 100%; border-collapse: collapse; }
+    .cal-table th { padding: 15px; border-bottom: 1px solid #333; color: #d4af37; }
+    .cal-table td { width: 14.2%; height: 120px; border: 1px solid #222; vertical-align: top; padding: 10px; }
+    .event-dot { background: #d4af37; height: 20px; padding: 2px 8px; font-size: 11px; border-radius: 3px; color: #000; margin-top: 5px; overflow: hidden; }
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">KHU GRAND PEACE PALACE</div>
+    <ul class="gnb">
+        <li>시설소개
+            <ul class="submenu">
+                <li>평화의전당 소개</li>
+                <li>좌석안내</li>
+                <li>무대시설</li>
+            </ul>
+        </li>
+        <li>공연안내
+            <ul class="submenu">
+                <li>현재공연</li>
+                <li>공연예정</li>
+                <li>지난공연</li>
+            </ul>
+        </li>
+        <li>대관신청
+            <ul class="submenu">
+                <li>대관안내</li>
+                <li>대관공고</li>
+                <li>대관신청/결과</li>
+            </ul>
+        </li>
+        <li>고객센터
+            <ul class="submenu">
+                <li>공지사항</li>
+                <li>FAQ</li>
+                <li>질문과답변</li>
+            </ul>
+        </li>
+        <li>오시는길</li>
+    </ul>
+</header>
+
+<section class="hero-section">
+    <div class="hero-text">
+        <p>Cultural Landmark of Kyung Hee University</p>
+        <h1>평화의전당</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2>Now Showing</h2>
+        <a href="https://www.ticketlink.co.kr/search?query=%ED%8F%89%ED%99%94%EC%9D%98%EC%A0%84%EB%8B%B9" class="view-more" target="_blank">티켓링크 실시간 예매 ></a>
+    </div>
+    <div class="poster-list">
+        <div class="poster-item">
+            <div class="poster-img">POSTER 1</div>
+            <div class="poster-info">
+                <span class="d-day">D-12</span>
+                <h3>티켓링크 연동 공연 제목</h3>
+                <p style="font-size: 13px; color: #888;">2026.04.15</p>
+            </div>
+        </div>
+        </div>
+</section>
+
+<section class="section" style="background: #0a0a0a;">
+    <div class="section-head">
+        <h2>Rental Service</h2>
+    </div>
+    <div class="rental-grid">
+        <div class="rental-card">
+            <h4>대관안내</h4>
+            <p>절차 및 시설 이용 안내</p>
+        </div>
+        <div class="rental-card">
+            <h4>대관공고</h4>
+            <p>정기/수시 대관 모집 공고</p>
+        </div>
+        <div class="rental-card">
+            <h4>대관지침 및 신청</h4>
+            <p>온라인 대관 시스템 접수</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2>Performance Calendar</h2>
+    </div>
+    <div class="calendar-wrap">
+        <table class="cal-table">
+            <thead>
+                <tr><th>SUN</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td>
+                    <td>6 <div class="event-dot">오픈 공연</div></td>
+                    <td>7</td>
+                </tr>
+                </tbody>
+        </table>
+    </div>
+</section>
+
+</body>
+</html>
